@@ -464,18 +464,19 @@ for codename in ${devices//,/ }; do
       fi
     fi
 
+    userscriptfail=false
+
     # Prepare the environment
     if [ "$PREPARE_BUILD_ENVIRONMENT" = true ]; then
       echo ">> [$(date)] Preparing build environment"
       set +eu
       # shellcheck source=/dev/null
-      source build/envsetup.sh > /dev/null
+      source build/envsetup.sh > /dev/null || { echo ">> [$(date)] Error: envsetup.sh failed for for $codename, $branch branch!" | tee -a "$DEBUG_LOG" ; userscriptfail=true; continue; }
       set -eu
     else
       echo ">> [$(date)] Preparing build environment disabled"
     fi
 
-    userscriptfail=false
 
     # Call `before.sh`
     if [ -f /root/userscripts/before.sh ]; then
