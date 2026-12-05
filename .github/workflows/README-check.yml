@@ -1,0 +1,40 @@
+name: README check
+
+on:
+  push:
+    paths:
+      - README.md
+      - .github/workflows/README-check.yml
+  pull_request:
+    paths:
+      - README.md
+      - .github/workflows/README-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check comma spacing
+        run: |
+          if grep -nE " ,|,'" README.md; then
+            echo "::error::Remove the space before a comma or the apostrophe after a comma in README.md"
+            exit 1
+          fi
+
+      - name: Check spelling
+        uses: codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a # v2.4.3
+        with:
+          path: README.md
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: --no-progress --max-retries 2 --retry-wait-time 5 README.md
