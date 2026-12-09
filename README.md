@@ -8,4 +8,3 @@ See the [LineageOS for microG project wiki](https://github.com/lineageos4microg/
 
 See the ['Contributing` page of the project wiki](https://github.com/lineageos4microg/l4m-wiki/wiki/Contributing#contributing) for information about how to contribute to the project
 
-added a line to generate a new docker build
