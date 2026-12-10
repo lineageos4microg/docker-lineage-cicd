@@ -163,6 +163,10 @@ case "$PRODUCT" in
         themuppets_branch="lineage-23.2"
         android_version=16
         ;;
+      v8*)
+        themuppets_branch="lineage-24.0"
+        android_version=17
+        ;;
       *)
         echo ">> [$(date)] Building iodeOS branch $branch is not (yet) suppported"
         exit 1
